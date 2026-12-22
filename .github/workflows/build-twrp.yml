@@ -46,6 +46,12 @@ jobs:
           mka minigzip
           printf '#!/bin/sh\nexec /usr/bin/lzma -9e -c\n' > out/host/linux-x86/bin/minigzip
           chmod +x out/host/linux-x86/bin/minigzip
+          mka recoveryimage || true
+          rm -rf out/target/product/TB7104F/recovery/root/sbin/strace \
+                 out/target/product/TB7104F/recovery/root/sbin/healthd \
+                 out/target/product/TB7104F/recovery/root/res/images/loop*.png \
+                 out/target/product/TB7104F/recovery/root/twres/fonts/RobotoCondensed-*.ttf
+          rm -f out/target/product/TB7104F/ramdisk-recovery.img out/target/product/TB7104F/recovery.img
           mka recoveryimage
 
       - name: Upload TWRP Artifact
