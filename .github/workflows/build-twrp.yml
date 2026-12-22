@@ -44,7 +44,7 @@ jobs:
           source build/envsetup.sh
           lunch omni_TB7104F-eng
           mka minigzip
-          printf '#!/bin/sh\nexec /usr/bin/lzma -c "$@"\n' > out/host/linux-x86/bin/minigzip
+          printf '#!/bin/sh\nexec /usr/bin/lzma -9e -c\n' > out/host/linux-x86/bin/minigzip
           chmod +x out/host/linux-x86/bin/minigzip
           mka recoveryimage
 
