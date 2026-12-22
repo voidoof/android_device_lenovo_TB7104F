@@ -47,12 +47,18 @@ jobs:
           printf '#!/bin/sh\nexec /usr/bin/lzma -9e -c\n' > out/host/linux-x86/bin/minigzip
           chmod +x out/host/linux-x86/bin/minigzip
           mka recoveryimage || true
-          rm -rf out/target/product/TB7104F/recovery/root/sbin/strace \
-                 out/target/product/TB7104F/recovery/root/sbin/healthd \
-                 out/target/product/TB7104F/recovery/root/res/images/loop*.png \
-                 out/target/product/TB7104F/recovery/root/twres/fonts/RobotoCondensed-*.ttf
-          rm -f out/target/product/TB7104F/ramdisk-recovery.img out/target/product/TB7104F/recovery.img
-          mka recoveryimage
+          OUT=out/target/product/TB7104F
+          rm -rf $OUT/recovery/root/sbin/strace \
+                 $OUT/recovery/root/sbin/healthd \
+                 $OUT/recovery/root/sbin/sgdisk \
+                 $OUT/recovery/root/sbin/e2fsck \
+                 $OUT/recovery/root/sbin/mke2fs \
+                 $OUT/recovery/root/sbin/resize2fs \
+                 $OUT/recovery/root/res/images/loop*.png \
+                 $OUT/recovery/root/twres/fonts/RobotoCondensed-*.ttf
+          out/host/linux-x86/bin/mkbootfs $OUT/recovery/root | /usr/bin/lzma -9e -c > $OUT/ramdisk-recovery.img
+          out/host/linux-x86/bin/mkbootimg --kernel $OUT/kernel --ramdisk $OUT/ramdisk-recovery.img --cmdline "bootopt=64S3,32N2,32N2 buildvariant=user buildvariant=eng" --base 0x40000000 --pagesize 2048 --os_version 16.1.0 --os_patch_level 2099-12-31 --ramdisk_offset 0x15000000 --tags_offset 0x14000000 --output $OUT/recovery.img
+          ls -lh $OUT/recovery.img
 
       - name: Upload TWRP Artifact
         uses: actions/upload-artifact@v4
