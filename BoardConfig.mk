@@ -91,3 +91,15 @@ TW_EXCLUDE_MTP := true
 TW_EXCLUDE_TWRPAPP := true
 TW_USE_TOOLBOX := true
 
+# Aggressive size reduction for 11.6MB recovery partition
+TW_NO_SCREEN_BLANK := true
+TW_NO_SCREEN_TIMEOUT := true
+TW_NO_REBOOT_BOOTLOADER := true
+TW_NO_REBOOT_RECOVERY := true
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_EXCLUDE_PYTHON := true
+TW_EXCLUDE_NANO := true
+TW_EXCLUDE_BASH := true
+TW_INCLUDE_CRYPTO := false
+TARGET_USERIMAGES_USE_F2FS := false
+
