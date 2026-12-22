@@ -38,14 +38,15 @@ jobs:
       - name: Compile Recovery Image
         run: |
           cd ~/twrp
-          sed -i 's/\$(MINIGZIP)/lzma -c/g' build/core/Makefile
           export ALLOW_MISSING_DEPENDENCIES=true
           export LC_ALL=C
           export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
           source build/envsetup.sh
           lunch omni_TB7104F-eng
+          mka minigzip
+          printf '#!/bin/sh\nexec /usr/bin/lzma -c "$@"\n' > out/host/linux-x86/bin/minigzip
+          chmod +x out/host/linux-x86/bin/minigzip
           mka recoveryimage
-
 
       - name: Upload TWRP Artifact
         uses: actions/upload-artifact@v4
